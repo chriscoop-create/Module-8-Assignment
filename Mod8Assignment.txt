@@ -1,0 +1,29 @@
+import javax.swing.*;
+
+public class PassFailExamDemo
+{
+   public static void main(String[] args)
+   {
+      String in;
+      int q, m;
+      double min;
+
+      in = JOptionPane.showInputDialog("How many questions?");
+      q = Integer.parseInt(in);
+
+      in = JOptionPane.showInputDialog("How many missed?");
+      m = Integer.parseInt(in);
+
+      in = JOptionPane.showInputDialog("Min passing score?");
+      min = Double.parseDouble(in);
+
+      PassFailExam x = new PassFailExam(q, m, min);
+
+      String msg = "Pts each: " + x.getPointsEach() + 
+                   "\nScore: " + x.getScore() + 
+                   "\nGrade: " + x.getGrade();
+
+      JOptionPane.showMessageDialog(null, msg);
+      System.exit(0);
+   }
+}
